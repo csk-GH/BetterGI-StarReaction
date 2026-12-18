@@ -1,0 +1,235 @@
+{
+    "info":  {
+                 "name":  "至冬星反应·智能循环v2",
+                 "author":  "DeepSeek Harness",
+                 "description":  "v2.3：辅助只放EQ不普攻；薇斯纳普攻0.2→E循环，任一辅助EQ一好立刻切走",
+                 "config":  {
+
+                            },
+                 "preActions":  [
+
+                                ]
+             },
+    "actions":  [
+                    {
+                        "name":  "战斗结束检测",
+                        "character":  "",
+                        "action":  "check",
+                        "condition":  {
+                                          "expression":  "since\u003e3"
+                                      },
+                        "ensureCast":  false,
+                        "index":  5
+                    },
+                    {
+                        "name":  "薇斯纳-增益期延长站场",
+                        "character":  "薇斯纳",
+                        "action":  "e,attack(0.2),e,charge(0.8)",
+                        "condition":  {
+                                          "expression":  "in-party(薇斯纳) \u0026\u0026 since(40) \u003c 10 \u0026\u0026 since(20) \u003c 18"
+                                      },
+                        "ensureCast":  false,
+                        "index":  6
+                    },
+                    {
+                        "name":  "沃雅妮莎-角笛E",
+                        "character":  "沃雅妮莎",
+                        "action":  "e,wait(0.3)",
+                        "condition":  {
+                                          "expression":  "in-party(沃雅妮莎) \u0026\u0026 e-ready \u0026\u0026 since\u003e10"
+                                      },
+                        "ensureCast":  true,
+                        "index":  10
+                    },
+                    {
+                        "name":  "沃雅妮莎-爆发Q",
+                        "character":  "沃雅妮莎",
+                        "action":  "keypress(q),wait(0.1),ready",
+                        "condition":  {
+                                          "expression":  "in-party(沃雅妮莎) \u0026\u0026 q-ready \u0026\u0026 since\u003e2"
+                                      },
+                        "ensureCast":  false,
+                        "index":  11
+                    },
+                    {
+                        "name":  "奥黛塔-E加强化E-破晓终奏",
+                        "character":  "奥黛塔",
+                        "action":  "e,wait(1.1),e,wait(2.2)",
+                        "condition":  {
+                                          "expression":  "in-party(奥黛塔) \u0026\u0026 e-ready \u0026\u0026 since\u003e10"
+                                      },
+                        "ensureCast":  true,
+                        "index":  20
+                    },
+                    {
+                        "name":  "奥黛塔-Q加强化E-破晓终奏",
+                        "character":  "奥黛塔",
+                        "action":  "keypress(q),wait(0.1),ready,e,wait(2.2)",
+                        "condition":  {
+                                          "expression":  "in-party(奥黛塔) \u0026\u0026 q-ready \u0026\u0026 since\u003e2"
+                                      },
+                        "ensureCast":  false,
+                        "index":  21
+                    },
+                    {
+                        "name":  "七七-寒病鬼差E",
+                        "character":  "七七",
+                        "action":  "e,wait(0.2)",
+                        "condition":  {
+                                          "expression":  "in-party(七七) \u0026\u0026 e-ready \u0026\u0026 since\u003e16"
+                                      },
+                        "ensureCast":  true,
+                        "index":  30
+                    },
+                    {
+                        "name":  "七七-救苦度厄Q",
+                        "character":  "七七",
+                        "action":  "keypress(q),wait(0.1),ready",
+                        "condition":  {
+                                          "expression":  "in-party(七七) \u0026\u0026 q-ready \u0026\u0026 since\u003e2"
+                                      },
+                        "ensureCast":  false,
+                        "index":  31
+                    },
+                    {
+                        "name":  "荧-元素战技E",
+                        "character":  "荧",
+                        "action":  "e,wait(0.2)",
+                        "condition":  {
+                                          "expression":  "in-party(荧) \u0026\u0026 e-ready \u0026\u0026 since\u003e8"
+                                      },
+                        "ensureCast":  true,
+                        "index":  40
+                    },
+                    {
+                        "name":  "荧-爆发Q",
+                        "character":  "荧",
+                        "action":  "keypress(q),wait(0.1),ready",
+                        "condition":  {
+                                          "expression":  "in-party(荧) \u0026\u0026 q-ready \u0026\u0026 since\u003e2"
+                                      },
+                        "ensureCast":  false,
+                        "index":  41
+                    },
+                    {
+                        "name":  "瓦雷莎-双E",
+                        "character":  "瓦雷莎",
+                        "action":  "e,wait(0.25),e,wait(0.2)",
+                        "condition":  {
+                                          "expression":  "in-party(瓦雷莎) \u0026\u0026 e-ready \u0026\u0026 since\u003e6"
+                                      },
+                        "ensureCast":  false,
+                        "index":  50
+                    },
+                    {
+                        "name":  "瓦雷莎-爆发Q",
+                        "character":  "瓦雷莎",
+                        "action":  "keypress(q),wait(0.1),ready",
+                        "condition":  {
+                                          "expression":  "in-party(瓦雷莎) \u0026\u0026 q-ready \u0026\u0026 since\u003e2"
+                                      },
+                        "ensureCast":  false,
+                        "index":  51
+                    },
+                    {
+                        "name":  "薇斯纳-爆发Q",
+                        "character":  "薇斯纳",
+                        "action":  "keypress(q),wait(0.1),ready,attack(0.4),e,wait(0.1)",
+                        "condition":  {
+                                          "expression":  "in-party(薇斯纳) \u0026\u0026 q-ready \u0026\u0026 since\u003e1"
+                                      },
+                        "ensureCast":  false,
+                        "index":  60
+                    },
+                    {
+                        "name":  "薇斯纳-战技E就绪即开",
+                        "character":  "薇斯纳",
+                        "action":  "e,wait(0.05)",
+                        "condition":  {
+                                          "expression":  "in-party(薇斯纳) \u0026\u0026 e-ready"
+                                      },
+                        "ensureCast":  false,
+                        "index":  65
+                    },
+                    {
+                        "name":  "薇斯纳-主C循环-普攻02转E",
+                        "character":  "薇斯纳",
+                        "action":  "e,attack(0.2),e,attack(0.2),e,charge(0.8)",
+                        "condition":  {
+                                          "expression":  "in-party(薇斯纳)"
+                                      },
+                        "ensureCast":  false,
+                        "index":  70
+                    },
+                    {
+                        "name":  "米提亚-过载连段",
+                        "character":  "米提亚",
+                        "action":  "keydown(E),wait(0.7),keyup(E),charge(1.1),charge(1.1),charge(0.9),keypress(q),wait(0.1),ready",
+                        "condition":  {
+                                          "expression":  "in-party(米提亚) \u0026\u0026 !in-party(薇斯纳) \u0026\u0026 since\u003e10"
+                                      },
+                        "ensureCast":  false,
+                        "index":  100
+                    },
+                    {
+                        "name":  "米提亚-主C站场",
+                        "character":  "米提亚",
+                        "action":  "attack(1.2)",
+                        "condition":  {
+                                          "expression":  "in-party(米提亚) \u0026\u0026 !in-party(薇斯纳)"
+                                      },
+                        "ensureCast":  false,
+                        "index":  101
+                    },
+                    {
+                        "name":  "荧-主C站场",
+                        "character":  "荧",
+                        "action":  "e,attack(1.2),charge(0.9),attack(1.2)",
+                        "condition":  {
+                                          "expression":  "in-party(荧) \u0026\u0026 !in-party(薇斯纳) \u0026\u0026 !in-party(米提亚) \u0026\u0026 since\u003e6"
+                                      },
+                        "ensureCast":  false,
+                        "index":  110
+                    },
+                    {
+                        "name":  "荧-站场普攻",
+                        "character":  "荧",
+                        "action":  "attack(1.2)",
+                        "condition":  {
+                                          "expression":  "in-party(荧) \u0026\u0026 !in-party(薇斯纳) \u0026\u0026 !in-party(米提亚)"
+                                      },
+                        "ensureCast":  false,
+                        "index":  111
+                    },
+                    {
+                        "name":  "瓦雷莎-主C站场",
+                        "character":  "瓦雷莎",
+                        "action":  "e,attack(1.2),wait(0.3),e,attack(1.2)",
+                        "condition":  {
+                                          "expression":  "in-party(瓦雷莎) \u0026\u0026 !in-party(薇斯纳) \u0026\u0026 since\u003e6"
+                                      },
+                        "ensureCast":  false,
+                        "index":  120
+                    },
+                    {
+                        "name":  "瓦雷莎-站场普攻",
+                        "character":  "瓦雷莎",
+                        "action":  "attack(1.2)",
+                        "condition":  {
+                                          "expression":  "in-party(瓦雷莎) \u0026\u0026 !in-party(薇斯纳)"
+                                      },
+                        "ensureCast":  false,
+                        "index":  121
+                    },
+                    {
+                        "name":  "兜底-当前角色普攻",
+                        "character":  "",
+                        "action":  "attack(0.8)",
+                        "condition":  {
+                                          "expression":  ""
+                                      },
+                        "ensureCast":  false,
+                        "index":  999
+                    }
+                ]
+}
