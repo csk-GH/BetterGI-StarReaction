@@ -1,0 +1,111 @@
+{
+  "info": {
+    "name": "至冬星反应·智能循环v3",
+    "author": "Silent Orbit ＋ Codex",
+    "description": "v3.0 本地二测：辅助E后原地尝试Q两次，无单独切人Q；薇斯纳保护15秒，冰荧12秒、奥黛塔20秒",
+    "config": {},
+    "preActions": []
+  },
+  "actions": [
+    {
+      "name": "战斗结束检测",
+      "character": "",
+      "action": "check",
+      "condition": {
+        "expression": "since>3"
+      },
+      "ensureCast": false,
+      "index": 5
+    },
+    {
+      "name": "沃雅妮莎-集中刷新EQ",
+      "character": "沃雅妮莎",
+      "action": "e,wait(0.45),keypress(q),wait(0.22),keypress(q),wait(0.25),ready",
+      "condition": {
+        "expression": "in-party(薇斯纳) && since(60)>15 && (since(40)>12 || since(40)<since(60)) && (since(20)>20 || since(20)<since(60)) && since>16 && e-ready"
+      },
+      "ensureCast": false,
+      "index": 10
+    },
+    {
+      "name": "奥黛塔-集中刷新EQ",
+      "character": "奥黛塔",
+      "action": "e,wait(1.1),e,wait(2.2),keypress(q),wait(0.22),keypress(q),wait(0.25),ready",
+      "condition": {
+        "expression": "in-party(薇斯纳) && since(60)>15 && (since(40)>12 || since(40)<since(60)) && (since(20)>20 || since(20)<since(60)) && since>15 && e-ready"
+      },
+      "ensureCast": false,
+      "index": 20
+    },
+    {
+      "name": "七七-集中刷新EQ",
+      "character": "七七",
+      "action": "e,wait(0.45),keypress(q),wait(0.22),keypress(q),wait(0.25),ready",
+      "condition": {
+        "expression": "in-party(薇斯纳) && since(60)>15 && (since(40)>12 || since(40)<since(60)) && (since(20)>20 || since(20)<since(60)) && since>30 && e-ready"
+      },
+      "ensureCast": false,
+      "index": 30
+    },
+    {
+      "name": "荧-集中刷新EQ",
+      "character": "荧",
+      "action": "e,wait(0.45),keypress(q),wait(0.22),keypress(q),wait(0.25),ready",
+      "condition": {
+        "expression": "in-party(薇斯纳) && since(60)>15 && (since(40)>12 || since(40)<since(60)) && (since(20)>20 || since(20)<since(60)) && since>15 && e-ready"
+      },
+      "ensureCast": false,
+      "index": 40
+    },
+    {
+      "name": "薇斯纳-开启强化",
+      "character": "薇斯纳",
+      "action": "e,wait(0.25)",
+      "condition": {
+        "expression": "since(60)>15 && (since(40)>12 || since(40)<since(60)) && (since(20)>20 || since(20)<since(60)) && since>17.5 && e-ready"
+      },
+      "ensureCast": false,
+      "index": 60
+    },
+    {
+      "name": "薇斯纳-站场爆发",
+      "character": "薇斯纳",
+      "action": "keypress(q),wait(0.1),ready,attack(0.4)",
+      "condition": {
+        "expression": "since(60)<14 && since>15 && q-ready"
+      },
+      "ensureCast": false,
+      "index": 61
+    },
+    {
+      "name": "薇斯纳-强化连段",
+      "character": "薇斯纳",
+      "action": "attack(0.2),e,attack(0.2),e,charge(0.8)",
+      "condition": {
+        "expression": "since(60)<13.5"
+      },
+      "ensureCast": false,
+      "index": 70
+    },
+    {
+      "name": "薇斯纳-衔接普攻",
+      "character": "薇斯纳",
+      "action": "attack(0.65)",
+      "condition": {
+        "expression": "in-party(薇斯纳)"
+      },
+      "ensureCast": false,
+      "index": 75
+    },
+    {
+      "name": "兜底-当前角色普攻",
+      "character": "",
+      "action": "attack(0.8)",
+      "condition": {
+        "expression": ""
+      },
+      "ensureCast": false,
+      "index": 999
+    }
+  ]
+}
